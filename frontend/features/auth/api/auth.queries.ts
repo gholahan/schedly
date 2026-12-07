@@ -89,6 +89,11 @@ export function useLogout() {
       // Clear all queries
       queryClient.clear();
 
+      // Force clear localStorage synchronously to prevent race condition
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('schedly-user-storage');
+      }
+
       // Redirect to login
       router.push('/login');
     },
